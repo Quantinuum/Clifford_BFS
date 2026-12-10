@@ -11,12 +11,12 @@
 =#
 
 """
-`canonical_state(state)`
+    `canonical_state(state)`
 
-We don't want to change a state inplace if it comes from a higher level
-of scope. 
-Also, we can't have our qubits permuted if we're trying to stick to a
-layout.
+    We don't want to change a state inplace if it comes from a higher level
+    of scope. 
+    Also, we can't have our qubits permuted if we're trying to stick to a
+    layout.
 """
 function canonical_state(state)
     QC.canonicalize_rref!(copy(state))[1]
@@ -53,11 +53,11 @@ end
 @inline weight(p::QC.PauliOperator) = sum(map(count_ones, QC.xview(p) .| QC.zview(p)))
 
 """
-`is_separable(state)`
+    `is_separable(state)`
 
-For now, we check to see whether a stabilizer state is separable by
-checking whether every stabilizer is weight-one after the state has
-been canonicalized.  
+    For now, we check to see whether a stabilizer state is separable by
+    checking whether every stabilizer is weight-one after the state has
+    been canonicalized.  
 """
 function is_separable(state)
     all(map(p -> weight(p) == 1, canonical_state(state)))
